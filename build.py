@@ -13,6 +13,9 @@ EMAIL = "FreedomPointApp@gmail.com"
 # Replace with the real App Store link when the app is live; while it is None the buttons say "coming soon".
 APP_STORE_URL = None
 UPDATED = {"en": "November 23, 2026", "es": "23 de noviembre de 2026"}
+# Sitemap <lastmod>: bump when pages change.
+LASTMOD = "2026-11-29"
+OG_LOCALE = {"en": "en_US", "es": "es_LA"}
 
 # Page paths per language: (index, privacy, support)
 PATHS = {
@@ -386,6 +389,8 @@ def head(lang, kind, title, desc, extra=""):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/img/og.jpg">
+<meta property="og:site_name" content="FreedomPoint">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -440,12 +445,24 @@ def index(lang):
         "@context": "https://schema.org", "@type": "MobileApplication", "name": "FreedomPoint",
         "operatingSystem": "iOS", "applicationCategory": "FinanceApplication",
         "description": t["ld_desc"], "url": SITE + p["index"], "inLanguage": lang,
+        "publisher": {"@id": SITE + "/#org"},
+    }
+    # Who is behind the site, so search engines tie the brand to this domain.
+    ld_org = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Organization", "@id": SITE + "/#org", "name": "FreedomPoint", "url": SITE + "/",
+             "logo": SITE + "/img/apple-touch-icon.png", "email": EMAIL},
+            {"@type": "WebSite", "@id": SITE + "/#website", "name": "FreedomPoint", "url": SITE + "/",
+             "inLanguage": ["en", "es"], "publisher": {"@id": SITE + "/#org"}},
+        ],
     }
     ld_faq = {
         "@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]],
     }
-    extra = (f'<script type="application/ld+json">{json.dumps(ld_app, ensure_ascii=False)}</script>\n'
+    extra = (f'<script type="application/ld+json">{json.dumps(ld_org, ensure_ascii=False)}</script>\n'
+             f'<script type="application/ld+json">{json.dumps(ld_app, ensure_ascii=False)}</script>\n'
              f'<script type="application/ld+json">{json.dumps(ld_faq, ensure_ascii=False)}</script>\n')
     h = head(lang, "index", t["title"], t["desc"], extra) + nav(lang, "index")
 
@@ -581,6 +598,31 @@ def privacy(lang):
     return h
 
 
+def not_found():
+    """Branded 404 (GitHub Pages serves /404.html for any missing path). noindex so it never shows in search."""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Page not found | FreedomPoint</title>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="in">
+  <main id="main" style="padding-block:96px">
+    <h1>This page doesn't exist.</h1>
+    <p class="lead">The link may be old or mistyped. Go to the <a href="/">FreedomPoint home page</a>.</p>
+    <p class="lead" lang="es">Esta página no existe. Ir a la <a href="/es/">página de inicio en español</a>.</p>
+  </main>
+</div>
+</body>
+</html>
+"""
+
+
 def write(rel, content):
     path = ROOT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -594,10 +636,16 @@ def main():
         write(FILES[lang]["privacy"], privacy(lang))
     urls = [SITE + PATHS[l][k] for l in ("en", "es") for k in ("index", "support", "privacy")]
     sm = ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"<url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("sitemap.xml", sm)
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("CNAME", "freedompoint.app\n")
+    write("404.html", not_found())
+    # GitHub Pages runs Jekyll by default, which skips dot-folders like .well-known.
+    write(".nojekyll", "")
+    write(".well-known/security.txt",
+          f"Contact: mailto:{EMAIL}\nExpires: 2027-11-29T00:00:00.000Z\nPreferred-Languages: en, es\n"
+          f"Canonical: {SITE}/.well-known/security.txt\nPolicy: {SITE}/privacy.html\n")
     print("built", len(urls), "pages")
 
 
