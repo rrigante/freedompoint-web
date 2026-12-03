@@ -12,9 +12,9 @@ SITE = "https://freedompoint.app"
 EMAIL = "FreedomPointApp@gmail.com"
 # Replace with the real App Store link when the app is live; while it is None the buttons say "coming soon".
 APP_STORE_URL = None
-UPDATED = {"en": "November 23, 2026", "es": "23 de noviembre de 2026"}
+UPDATED = {"en": "December 3, 2026", "es": "3 de diciembre de 2026"}
 # Sitemap <lastmod>: bump when pages change.
-LASTMOD = "2026-11-29"
+LASTMOD = "2026-12-03"
 OG_LOCALE = {"en": "en_US", "es": "es_LA"}
 
 # Page paths per language: (index, privacy, support)
@@ -267,8 +267,9 @@ PRIVACY = {
             ("Plan and goals", "The income, date, duration, risk answers and targets you set", "To calculate your Freedom Point, your yearly goal and your plan."),
             ("Country of residence and of each asset", "Chosen by you in Settings and on each asset", "Stored on your device so the app can describe your holdings by location. The country of an asset is saved with the asset."),
             ("Net worth history", "Snapshots the app takes of your totals", "To draw the evolution chart."),
+            ("Position theses and yearly results", "What you write about why you hold something, your target, stop and review date, and the yearly figures you enter per asset", "To show them back to you and to measure your returns."),
             ("Preferences", "Currency, language, AI provider and similar choices", "So the app remembers your settings between launches."),
-            ("API keys you add", "Pasted by you in Settings", "To call the AI provider you chose. Kept in the device Keychain, on that device only. They are not synced to iCloud."),
+            ("API keys and tokens you add", "Pasted by you in Settings", "To call the AI provider you chose, or Interactive Brokers if you set it up. Kept in the device Keychain, on that device only. They are not synced to iCloud."),
         ],
         "sections": [
             ("iCloud sync and sharing",
@@ -276,7 +277,10 @@ PRIVACY = {
               "If you invite another person to a shared portfolio, they see what you share and can only do what the invitation allows. You can stop sharing at any time from the app."]),
             ("Quotes and exchange rates",
              ["To show prices, FreedomPoint requests data from Yahoo Finance. Each request contains the ticker symbol (for example a stock or fund symbol) or a currency pair (for example EURUSD) and, like any internet request, reaches Yahoo with your device’s IP address.",
-              "No amounts, quantities, names or account information are sent. Yahoo handles those requests under its own privacy policy, and FreedomPoint does not receive or store it. Prices can be delayed or unavailable."]),
+              "For the portfolio health check and a ticker’s screen it also asks Yahoo for public information about each company or fund you hold or follow. Exchange rates come from xe.com (a currency pair) and, for shares listed in Paris, live prices from abcbourse.com (the ticker).",
+              "No amounts, quantities, names or account information are sent. Those services handle the requests under their own privacy policies, and FreedomPoint does not receive or store them. Prices can be delayed or unavailable."]),
+            ("Interactive Brokers (optional)",
+             ["If you add your own Interactive Brokers Flex Web Service token and query ID in Settings, the app uses them to download your account statement straight from Interactive Brokers. The token stays in the device Keychain. The statement is stored on your device and, with iCloud on, synced through your own private iCloud database."]),
             ("Plan assumptions (public file)",
              ["The savings plan uses long-term return estimates published by J.P. Morgan Asset Management. To keep them current, FreedomPoint downloads a public file from freedompoint.app/assumptions/v1.json at most once a week. It is a plain download: the request contains nothing about you or your portfolio and, like any internet request, reaches the host of this website (GitHub Pages) with your device’s IP address. The developer does not receive or store these requests.",
               "If the download fails, the app keeps using the figures built into it. Every figure, with the publications behind it and how it was calculated, is shown in the app under “Where these numbers come from”."]),
@@ -285,18 +289,18 @@ PRIVACY = {
               "What each feature sends:"]),
         ],
         "ai_list": [
-            "<b>News, fundamentals, moat, legal and analyst summaries, and dividend estimates:</b> only the ticker symbol you are looking at.",
-            "<b>Portfolio suggestions:</b> your total net worth, your goal amount (if you set one) and, for each category, your current share, your target share and the amount to buy or sell to reach it. Holdings, tickers, names, notes and photos are not sent.",
-            "<b>The Flash screen’s news card</b> currently shows placeholder examples and sends nothing anywhere.",
+            "<b>News, fundamentals, moat, legal and analyst summaries:</b> only the ticker symbol you are looking at.",
+            "<b>The analysis on a ticker’s screen</b> (decision, business, scenarios and views): the ticker, its price, whether you hold it, its share of your stocks as a percentage, your largest holdings as percentages, your risk profile, the years to your Freedom Point and the text of your thesis for it, including your target and stop prices. No amounts of money and no share counts.",
+            "<b>The market summary on the Flash screen:</b> your country and city of residence, your currency, your ticker symbols and each holding’s share of your net worth as a percentage, with the category, currency and country of the assets that have no quote. No amounts and no asset names.",
         ],
         "after_ai": "Use these features only if you are comfortable with the above. Everything else in the app works without them.",
         "sections2": [
             ("Excel import and export",
-             ["When you import a workbook, the file is read on your device and nothing is uploaded. Anything you export is a file you control; FreedomPoint does not send a copy anywhere."]),
+             ["When you import a workbook, the file is read on your device and nothing is uploaded. Anything you export, including the PDF reports, is created on your device and is a file you control; FreedomPoint does not send a copy anywhere."]),
             ("Notifications and background activity",
-             ["FreedomPoint does not send you notifications. It uses silent system pushes only so that iCloud can tell your devices that data changed."]),
+             ["If you ask for it on a position, FreedomPoint reminds you on the date you set to review your thesis; the reminder is scheduled on your device. It also uses silent system pushes so that iCloud can tell your devices that data changed, and refreshes quotes in the background."]),
             ("What we do not do",
-             ["We do not ask for your bank or broker credentials, we do not connect to financial institutions, we do not include advertising or analytics, we do not track you across apps or websites and we do not build a profile of you."]),
+             ["We do not ask for your bank or broker passwords. The only connection to a financial institution is the optional Interactive Brokers one, which you set up with your own token. We do not include advertising or analytics, we do not track you across apps or websites and we do not build a profile of you."]),
             ("If you export or delete your data",
              ["Deleting the app deletes the data stored on the device. The copy in your private iCloud is removed from Settings › your name › iCloud › Manage Account Storage › FreedomPoint. There is no account to close and no server-side copy with us to request deletion of, because none exists."]),
             ("Children’s privacy",
@@ -319,8 +323,9 @@ PRIVACY = {
             ("Plan y metas", "El ingreso, la fecha, la duración, las respuestas de riesgo y los objetivos que defines", "Para calcular tu Freedom Point, tu meta anual y tu plan."),
             ("País de residencia y de cada activo", "Lo eliges tú en Ajustes y en cada activo", "Se guarda en tu dispositivo para que la app describa tus tenencias por ubicación. El país de un activo se guarda junto con el activo."),
             ("Historial de patrimonio", "Instantáneas que la app toma de tus totales", "Para dibujar la gráfica de evolución."),
+            ("Tesis de posiciones y resultados por año", "Lo que escribes sobre por qué tienes algo, tu objetivo, stop y fecha de revisión, y las cifras anuales que cargas por activo", "Para mostrártelos y medir tus rendimientos."),
             ("Preferencias", "Moneda, idioma, proveedor de IA y opciones similares", "Para que la app recuerde tus ajustes entre aperturas."),
-            ("Claves de API que agregas", "Las pegas tú en Ajustes", "Para llamar al proveedor de IA que elegiste. Se guardan en el Llavero del dispositivo, solo en ese dispositivo. No se sincronizan con iCloud."),
+            ("Claves de API y tokens que agregas", "Los pegas tú en Ajustes", "Para llamar al proveedor de IA que elegiste, o a Interactive Brokers si lo configuras. Se guardan en el Llavero del dispositivo, solo en ese dispositivo. No se sincronizan con iCloud."),
         ],
         "sections": [
             ("Sincronización con iCloud y compartir",
@@ -328,7 +333,10 @@ PRIVACY = {
               "Si invitas a otra persona a un portafolio compartido, verá lo que compartas y solo podrá hacer lo que permita la invitación. Puedes dejar de compartir cuando quieras desde la app."]),
             ("Cotizaciones y tipos de cambio",
              ["Para mostrar precios, FreedomPoint solicita datos a Yahoo Finance. Cada solicitud contiene el símbolo del ticker (por ejemplo el de una acción o un fondo) o un par de monedas (por ejemplo EURUSD) y, como cualquier solicitud a internet, llega a Yahoo con la dirección IP de tu dispositivo.",
-              "No se envían montos, cantidades, nombres ni información de cuentas. Yahoo trata esas solicitudes según su propia política de privacidad, y FreedomPoint no la recibe ni la guarda. Los precios pueden llegar con retraso o no estar disponibles."]),
+              "Para la salud de la cartera y la pantalla de un ticker también pide a Yahoo información pública de cada empresa o fondo que tienes o sigues. Los tipos de cambio vienen de xe.com (un par de monedas) y, para acciones que cotizan en París, el precio en vivo de abcbourse.com (el ticker).",
+              "No se envían montos, cantidades, nombres ni información de cuentas. Esos servicios tratan las solicitudes según sus propias políticas de privacidad, y FreedomPoint no las recibe ni las guarda. Los precios pueden llegar con retraso o no estar disponibles."]),
+            ("Interactive Brokers (opcional)",
+             ["Si agregas en Ajustes tu propio token del Flex Web Service de Interactive Brokers y el ID de tu consulta, la app los usa para descargar tu estado de cuenta directamente de Interactive Brokers. El token queda en el Llavero del dispositivo. El estado de cuenta se guarda en tu dispositivo y, con iCloud activado, se sincroniza en tu propia base de datos privada de iCloud."]),
             ("Supuestos del plan (archivo público)",
              ["El plan de ahorro usa estimaciones de rendimiento a largo plazo que publica J.P. Morgan Asset Management. Para mantenerlas al día, FreedomPoint descarga un archivo público desde freedompoint.app/assumptions/v1.json como máximo una vez por semana. Es una descarga simple: la solicitud no contiene nada sobre ti ni sobre tu portafolio y, como cualquier solicitud de internet, llega al servidor que aloja este sitio (GitHub Pages) con la dirección IP de tu dispositivo. El desarrollador no recibe ni guarda esas solicitudes.",
               "Si la descarga falla, la app sigue usando los valores incluidos en ella. Cada cifra, con las publicaciones en las que se basa y cómo se calculó, se muestra en la app en “De dónde salen estos números”."]),
@@ -337,18 +345,18 @@ PRIVACY = {
               "Qué envía cada función:"]),
         ],
         "ai_list": [
-            "<b>Noticias, fundamentales, foso competitivo, temas legales, comentarios de analistas y estimación de dividendos:</b> solo el símbolo del ticker que estás viendo.",
-            "<b>Sugerencias de portafolio:</b> tu patrimonio total, el monto de tu meta (si definiste una) y, por categoría, tu porcentaje actual, tu porcentaje objetivo y el monto a comprar o vender para llegar a él. No se envían posiciones, tickers, nombres, notas ni fotos.",
-            "<b>La tarjeta de noticias de la pantalla Flash</b> hoy muestra ejemplos de relleno y no envía nada a ningún lado.",
+            "<b>Noticias, fundamentales, foso competitivo, temas legales y comentarios de analistas:</b> solo el símbolo del ticker que estás viendo.",
+            "<b>El análisis en la pantalla de un ticker</b> (decisión, negocio, escenarios y miradas): el ticker, su precio, si lo tienes, qué porcentaje de tus acciones representa, tus mayores posiciones en porcentaje, tu perfil de riesgo, los años que faltan para tu Freedom Point y el texto de tu tesis sobre él, incluidos tus precios objetivo y stop. Ningún monto de dinero ni cantidades de acciones.",
+            "<b>El resumen de mercados de la pantalla Flash:</b> tu país y ciudad de residencia, tu moneda, tus tickers y el porcentaje de tu patrimonio que representa cada tenencia, con la categoría, moneda y país de los activos sin cotización. Ningún monto ni nombres de activos.",
         ],
         "after_ai": "Usa estas funciones solo si estás de acuerdo con lo anterior. Todo lo demás de la app funciona sin ellas.",
         "sections2": [
             ("Importar y exportar Excel",
-             ["Al importar un libro, el archivo se lee en tu dispositivo y no se sube nada. Lo que exportes es un archivo que tú controlas; FreedomPoint no envía una copia a ningún lado."]),
+             ["Al importar un libro, el archivo se lee en tu dispositivo y no se sube nada. Lo que exportes, incluidos los informes en PDF, se crea en tu dispositivo y es un archivo que tú controlas; FreedomPoint no envía una copia a ningún lado."]),
             ("Notificaciones y actividad en segundo plano",
-             ["FreedomPoint no te envía notificaciones. Usa notificaciones silenciosas del sistema solo para que iCloud avise a tus dispositivos que hubo cambios."]),
+             ["Si lo pides en una posición, FreedomPoint te recuerda en la fecha que elijas revisar tu tesis; el recordatorio se programa en tu dispositivo. También usa notificaciones silenciosas del sistema para que iCloud avise a tus dispositivos que hubo cambios, y actualiza cotizaciones en segundo plano."]),
             ("Lo que no hacemos",
-             ["No pedimos tus credenciales del banco o del broker, no nos conectamos a instituciones financieras, no incluimos publicidad ni analítica, no te rastreamos entre apps o sitios web y no armamos un perfil tuyo."]),
+             ["No pedimos tus contraseñas del banco o del broker. La única conexión con una institución financiera es la de Interactive Brokers, opcional, que configuras con tu propio token. No incluimos publicidad ni analítica, no te rastreamos entre apps o sitios web y no armamos un perfil tuyo."]),
             ("Si exportas o borras tus datos",
              ["Eliminar la app borra los datos guardados en el dispositivo. La copia en tu iCloud privado se elimina desde Ajustes › tu nombre › iCloud › Administrar almacenamiento › FreedomPoint. No hay una cuenta que cerrar ni una copia en nuestros servidores cuya eliminación solicitar, porque no existe."]),
             ("Privacidad de menores",
