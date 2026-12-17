@@ -12,7 +12,7 @@ SITE = "https://freedompoint.app"
 EMAIL = "FreedomPointApp@gmail.com"
 # Replace with the real App Store link when the app is live; while it is None the buttons say "coming soon".
 APP_STORE_URL = None
-UPDATED = {"en": "December 15, 2026", "es": "15 de diciembre de 2026"}
+UPDATED = {"en": "December 17, 2026", "es": "17 de diciembre de 2026"}
 # Sitemap <lastmod>: bump when pages change.
 LASTMOD = "2026-12-04"
 OG_LOCALE = {"en": "en_US", "es": "es_LA"}
@@ -257,7 +257,7 @@ PRIVACY = {
     "en": {
         "box": [
             "FreedomPoint is a net worth and financial planning app for iPhone, iPad and Mac. It has no account system and no analytics, and your portfolio is never stored on a server of ours. Your portfolio is stored on your devices and, if you use iCloud, in your own private iCloud database.",
-            "We do not sell, rent or share your data, and we never keep it: the developer has no access to your private iCloud data. A few features reach out to the internet on purpose, and they are all listed on this page with exactly what they send. Two small services of ours exist, and they are used only by people who enter an invitation code we gave them (the test group): they are described below.",
+            "We do not sell, rent or share your data, and we never keep it: the developer has no access to your private iCloud data. A few features reach out to the internet on purpose, and they are all listed on this page with exactly what they send. We run no service that your data passes through.",
         ],
         "pills": ["No account required", "Portfolio never on our servers", "No analytics or tracking", "No ads", "Portfolio synced through your own iCloud"],
         "stores_h2": "What FreedomPoint stores, and why",
@@ -269,7 +269,7 @@ PRIVACY = {
             ("Net worth history", "Snapshots the app takes of your totals", "To draw the evolution chart."),
             ("Position theses and yearly results", "What you write about why you hold something, your target, stop and review date, and the yearly figures you enter per asset", "To show them back to you and to measure your returns."),
             ("Preferences", "Currency, language, country and city of residence, AI provider, your answer to the AI permission and whether the first-steps card is closed", "So the app remembers your settings between launches and does not ask you again on each device. They are synced through your iCloud."),
-            ("API keys, tokens and invitation codes you add", "Pasted by you in Settings", "To call the AI provider you chose, our test AI service, or Interactive Brokers if you set it up. Kept in the Keychain. If iCloud Keychain is on, Apple syncs them, end to end encrypted, to your other devices; the developer cannot read them."),
+            ("API keys and tokens you add", "Pasted by you in Settings", "To call the AI provider you chose, or Interactive Brokers if you set it up. Kept in the Keychain. If iCloud Keychain is on, Apple syncs them, end to end encrypted, to your other devices; the developer cannot read them."),
             ("Answers written by the AI", "News, summaries and analyses the AI wrote for you", "So your other devices read them instead of asking again. They are saved with your portfolio in your private iCloud."),
         ],
         "sections": [
@@ -282,9 +282,6 @@ PRIVACY = {
              ["To show prices, FreedomPoint requests data from Yahoo Finance. Each request contains the ticker symbol (for example a stock or fund symbol) or a currency pair (for example EURUSD) and, like any internet request, reaches Yahoo with your device’s IP address.",
               "For the portfolio health check and a ticker’s screen it also asks Yahoo for public information about each company or fund you hold or follow. Exchange rates come from the European Central Bank’s public reference rates (the request names the currency and dates, nothing else).",
               "No amounts, quantities, names or account information are sent. Yahoo and the Bank handle the requests under their own privacy policies, and FreedomPoint does not receive or store them. Prices can be delayed or unavailable."]),
-            ("Price service (invitation code only)",
-             ["If you enter an invitation code in Settings, prices for US and Paris shares come from a small service of ours (prices.freedompoint.app, run on Cloudflare) instead of Yahoo. Each request carries the ticker symbols and your code, and reaches the service with your device’s IP address. The service does not keep a record of who asked for what: it keeps the latest price of each ticker, the list of Paris tickers that anyone has asked for, and a monthly count of requests. Nothing about your portfolio is sent.",
-              "Without a code, the app never contacts it."]),
             ("Interactive Brokers (optional)",
              ["If you add your own Interactive Brokers Flex Web Service token and query ID in Settings, the app uses them to download your account statement straight from Interactive Brokers. The token stays in your Keychain (iCloud Keychain syncs it, end to end encrypted, if it is on). The statement is stored on your device and, with iCloud on, synced through your own private iCloud database."]),
             ("Plan assumptions (public file)",
@@ -292,7 +289,6 @@ PRIVACY = {
               "If the download fails, the app keeps using the figures built into it. Every figure, with the publications behind it and how it was calculated, is shown in the app under “Where these numbers come from”."]),
             ("AI features (optional)",
              ["AI features run only after you pick a way to use them in Settings and answer the permission screen, which says who receives what. You can withdraw the permission at any time, and your answer applies to all your devices. With your own API key (Anthropic or Google Gemini), requests go from your device straight to that provider; they do not pass through any server of ours. Your use is governed by the provider’s own terms and privacy policy, and billed by them.",
-              "<b>Test AI with an invitation code:</b> if you have no key of your own and enter an invitation code we gave you, requests go to a server of ours (ai.freedompoint.app, run on Cloudflare), which adds our key and passes them to Anthropic. It does not keep your requests. It keeps the month’s spend, in total and per code, how many requests each code made each day, and, for a few days, the text of general answers about a stock or the market (nothing about you), so that they are not paid for twice. Like any internet request, they reach Cloudflare with your IP address, and Anthropic and Cloudflare handle them under their own policies. If you add your own key, it is used instead.",
               "What each feature sends:"]),
         ],
         "ai_list": [
@@ -320,7 +316,7 @@ PRIVACY = {
     "es": {
         "box": [
             "FreedomPoint es una app de patrimonio y planeación financiera para iPhone, iPad y Mac. No tiene sistema de cuentas ni analítica, y tu portafolio nunca se guarda en un servidor nuestro. Tu portafolio se guarda en tus dispositivos y, si usas iCloud, en tu propia base de datos privada de iCloud.",
-            "No vendemos, rentamos ni compartimos tus datos, y nunca los conservamos: el desarrollador no tiene acceso a tus datos privados de iCloud. Unas pocas funciones se conectan a internet a propósito, y todas están listadas en esta página con lo que envían exactamente. Existen dos servicios pequeños nuestros que solo usan quienes ingresan un código de invitación que les dimos (el grupo de prueba): se describen abajo.",
+            "No vendemos, rentamos ni compartimos tus datos, y nunca los conservamos: el desarrollador no tiene acceso a tus datos privados de iCloud. Unas pocas funciones se conectan a internet a propósito, y todas están listadas en esta página con lo que envían exactamente. No operamos ningún servicio por el que pasen tus datos.",
         ],
         "pills": ["No requiere cuenta", "Tu portafolio nunca en nuestros servidores", "Sin analítica ni rastreo", "Sin anuncios", "Portafolio sincronizado con tu propio iCloud"],
         "stores_h2": "Qué guarda FreedomPoint y por qué",
@@ -332,7 +328,7 @@ PRIVACY = {
             ("Historial de patrimonio", "Instantáneas que la app toma de tus totales", "Para dibujar la gráfica de evolución."),
             ("Tesis de posiciones y resultados por año", "Lo que escribes sobre por qué tienes algo, tu objetivo, stop y fecha de revisión, y las cifras anuales que cargas por activo", "Para mostrártelos y medir tus rendimientos."),
             ("Preferencias", "Moneda, idioma, país y ciudad de residencia, proveedor de IA, tu respuesta al permiso de IA y si la tarjeta de primeros pasos está cerrada", "Para que la app recuerde tus ajustes entre aperturas y no te vuelva a preguntar en cada dispositivo. Se sincronizan mediante tu iCloud."),
-            ("Claves de API, tokens y códigos de invitación que agregas", "Los pegas tú en Ajustes", "Para llamar al proveedor de IA que elegiste, a nuestra IA de prueba o a Interactive Brokers si lo configuras. Se guardan en el Llavero. Si el Llavero de iCloud está activado, Apple las sincroniza, cifradas de extremo a extremo, con tus otros dispositivos; el desarrollador no puede leerlas."),
+            ("Claves de API y tokens que agregas", "Los pegas tú en Ajustes", "Para llamar al proveedor de IA que elegiste o a Interactive Brokers si lo configuras. Se guardan en el Llavero. Si el Llavero de iCloud está activado, Apple las sincroniza, cifradas de extremo a extremo, con tus otros dispositivos; el desarrollador no puede leerlas."),
             ("Respuestas escritas por la IA", "Noticias, resúmenes y análisis que la IA escribió para ti", "Para que tus otros dispositivos las lean en vez de volver a pedirlas. Se guardan con tu portafolio en tu iCloud privado."),
         ],
         "sections": [
@@ -345,9 +341,6 @@ PRIVACY = {
              ["Para mostrar precios, FreedomPoint solicita datos a Yahoo Finance. Cada solicitud contiene el símbolo del ticker (por ejemplo el de una acción o un fondo) o un par de monedas (por ejemplo EURUSD) y, como cualquier solicitud a internet, llega a Yahoo con la dirección IP de tu dispositivo.",
               "Para la salud de la cartera y la pantalla de un ticker también pide a Yahoo información pública de cada empresa o fondo que tienes o sigues. Los tipos de cambio vienen de los tipos de referencia públicos del Banco Central Europeo (la solicitud nombra la moneda y las fechas, nada más).",
               "No se envían montos, cantidades, nombres ni información de cuentas. Yahoo y el Banco tratan las solicitudes según sus propias políticas de privacidad, y FreedomPoint no las recibe ni las guarda. Los precios pueden llegar con retraso o no estar disponibles."]),
-            ("Servicio de precios (solo con código de invitación)",
-             ["Si ingresas un código de invitación en Ajustes, los precios de acciones de Estados Unidos y de París vienen de un servicio pequeño nuestro (prices.freedompoint.app, que corre en Cloudflare) en lugar de Yahoo. Cada solicitud lleva los símbolos de los tickers y tu código, y llega al servicio con la dirección IP de tu dispositivo. El servicio no guarda quién pidió qué: guarda el último precio de cada ticker, la lista de tickers de París que alguien pidió y un conteo mensual de solicitudes. No se envía nada de tu portafolio.",
-              "Sin código, la app nunca lo contacta."]),
             ("Interactive Brokers (opcional)",
              ["Si agregas en Ajustes tu propio token del Flex Web Service de Interactive Brokers y el ID de tu consulta, la app los usa para descargar tu estado de cuenta directamente de Interactive Brokers. El token queda en tu Llavero (el Llavero de iCloud lo sincroniza, cifrado de extremo a extremo, si está activado). El estado de cuenta se guarda en tu dispositivo y, con iCloud activado, se sincroniza en tu propia base de datos privada de iCloud."]),
             ("Supuestos del plan (archivo público)",
@@ -355,7 +348,6 @@ PRIVACY = {
               "Si la descarga falla, la app sigue usando los valores incluidos en ella. Cada cifra, con las publicaciones en las que se basa y cómo se calculó, se muestra en la app en “De dónde salen estos números”."]),
             ("Funciones de IA (opcionales)",
              ["Las funciones de IA solo operan después de que eliges cómo usarlas en Ajustes y respondes la pantalla de permiso, que dice quién recibe qué. Puedes retirar el permiso cuando quieras, y tu respuesta vale para todos tus dispositivos. Con tu propia clave de API (Anthropic o Google Gemini), las solicitudes van de tu dispositivo directo a ese proveedor; no pasan por ningún servidor nuestro. Tu uso se rige por los términos y la política de privacidad del proveedor, y él te lo cobra.",
-              "<b>IA de prueba con código de invitación:</b> si no tienes clave propia y cargas un código de invitación que te dimos, las solicitudes van a un servidor nuestro (ai.freedompoint.app, que corre en Cloudflare), el cual agrega nuestra clave y las pasa a Anthropic. No guarda tus solicitudes. Conserva el gasto del mes, en total y por código, cuántas solicitudes hizo cada código por día y, durante unos días, el texto de las respuestas generales sobre una acción o el mercado (nada tuyo), para no pagarlas dos veces. Como cualquier solicitud de internet, llegan a Cloudflare con tu dirección IP, y Anthropic y Cloudflare las tratan según sus propias políticas. Si cargas tu propia clave, se usa esa.",
               "Qué envía cada función:"]),
         ],
         "ai_list": [
